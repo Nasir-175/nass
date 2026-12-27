@@ -114,13 +114,19 @@ foreach ($countries as $countryIndex => $country) {
             $nameIndex = ($countryIndex * 5 + $orientationOffset + $profileIndex) % count($names);
             $name = $names[$nameIndex];
             $imageId = $profileImages[$orientation][$nameIndex % count($profileImages[$orientation])];
+            $image = 'https://images.unsplash.com/' . $imageId . '?auto=format&fit=crop&w=900&q=80';
+
+            if ($country === 'Canada' && $orientation === 'straight' && $profileIndex === 0) {
+                $image = 'assets/canada-straight.png';
+            }
+
             $profiles[] = [
                 'name' => $name,
                 'tag' => $profileTags[($countryIndex + $nameIndex + $profileIndex) % count($profileTags)],
                 'orientation' => $orientation,
                 'country' => $country,
                 'city' => 'Nationwide',
-                'image' => 'https://images.unsplash.com/' . $imageId . '?auto=format&fit=crop&w=900&q=80',
+                'image' => $image,
                 'description' => 'Warm, open-minded, and ready to meet someone for a genuine connection.',
                 'message' => 'Hi ' . $name . ', I saw your profile on Desire Connect and I would like to connect.'
             ];
