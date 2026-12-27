@@ -23,68 +23,70 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['confirm_age'])) {
 $ageVerified = !empty($_SESSION['age_verified']);
 $ageDenied = !empty($_SESSION['age_denied']);
 
-$profiles = [
-    [
-        'name' => 'Amara',
-        'tag' => 'Dinner Date',
-        'orientation' => 'lesbian',
-        'country' => 'Nigeria',
-        'city' => 'Lagos',
-        'image' => 'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=900&q=80',
-        'description' => 'Elegant, confident, and ready for a charming evening out.',
-        'message' => 'Hi Amara, I saw your profile on Desire Connect and I would like to connect.'
+$profileGroups = [
+    'lesbian' => [
+        'Amara', 'Bella', 'Chloe', 'Dani', 'Eva', 'Fiona', 'Grace', 'Hannah', 'Imani', 'Jade',
+        'Kendra', 'Lily', 'Maya', 'Nadia', 'Olivia', 'Priya', 'Renee', 'Sarah', 'Tara', 'Uma', 'Zara'
     ],
-    [
-        'name' => 'Bella',
-        'tag' => 'Weekend Vibe',
-        'orientation' => 'lesbian',
-        'country' => 'South Africa',
-        'city' => 'Cape Town',
-        'image' => 'https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?auto=format&fit=crop&w=900&q=80',
-        'description' => 'Fun, playful, and full of energy for a relaxed weekend connection.',
-        'message' => 'Hi Bella, I saw your profile on Desire Connect and I would like to connect.'
+    'gay' => [
+        'Mateo', 'Andre', 'Leo', 'Dylan', 'Ethan', 'Felix', 'Gabriel', 'Hugo', 'Isaac', 'Jordan',
+        'Kai', 'Liam', 'Marco', 'Nico', 'Omar', 'Pablo', 'Quinn', 'Ryan', 'Sam', 'Theo', 'Victor'
     ],
-    [
-        'name' => 'Chloe',
-        'tag' => 'Private Chat',
-        'orientation' => 'lesbian',
-        'country' => 'United Kingdom',
-        'city' => 'London',
-        'image' => 'https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&w=900&q=80',
-        'description' => 'Sweet, stylish, and easy to talk to for a private conversation.',
-        'message' => 'Hi Chloe, I saw your profile on Desire Connect and I would like to connect.'
-    ],
-    [
-        'name' => 'Mateo',
-        'tag' => 'City Escape',
-        'orientation' => 'gay',
-        'country' => 'Spain',
-        'city' => 'Barcelona',
-        'image' => 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=900&q=80',
-        'description' => 'Confident, stylish, and ready for a memorable city evening.',
-        'message' => 'Hi Mateo, I saw your profile on Desire Connect and I would like to connect.'
-    ],
-    [
-        'name' => 'Andre',
-        'tag' => 'Late Night',
-        'orientation' => 'gay',
-        'country' => 'Brazil',
-        'city' => 'Rio de Janeiro',
-        'image' => 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=900&q=80',
-        'description' => 'Warm, energetic, and easy to talk to for a relaxed late-night chat.',
-        'message' => 'Hi Andre, I saw your profile on Desire Connect and I would like to connect.'
-    ],
-    [
-        'name' => 'Leo',
-        'tag' => 'VIP Companion',
-        'orientation' => 'gay',
-        'country' => 'United States',
-        'city' => 'New York',
-        'image' => 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=900&q=80',
-        'description' => 'Polished, charismatic, and ready for a premium companion experience.',
-        'message' => 'Hi Leo, I saw your profile on Desire Connect and I would like to connect.'
+    'other' => [
+        'Alex', 'Ari', 'Blair', 'Casey', 'Devon', 'Emery', 'Finley', 'Harper', 'Indigo', 'Jules',
+        'Kelsey', 'Logan', 'Morgan', 'Noah', 'Parker', 'Reese', 'Robin', 'Skyler', 'Taylor', 'Val', 'Winter'
     ]
 ];
+
+$profileLocations = [
+    ['Lagos', 'Nigeria'], ['Cape Town', 'South Africa'], ['London', 'United Kingdom'],
+    ['Barcelona', 'Spain'], ['Rio de Janeiro', 'Brazil'], ['New York', 'United States'],
+    ['Paris', 'France'], ['Toronto', 'Canada'], ['Sydney', 'Australia'], ['Tokyo', 'Japan'],
+    ['Berlin', 'Germany'], ['Nairobi', 'Kenya'], ['Accra', 'Ghana'], ['Dubai', 'United Arab Emirates'],
+    ['Rome', 'Italy'], ['Amsterdam', 'Netherlands'], ['Mumbai', 'India'], ['Seoul', 'South Korea'],
+    ['Lisbon', 'Portugal'], ['Mexico City', 'Mexico'], ['Johannesburg', 'South Africa']
+];
+
+$profileImages = [
+    'lesbian' => [
+        'photo-1524504388940-b1c1722653e1', 'photo-1488426862026-3ee34a7d66df',
+        'photo-1531746020798-e6953c6e8e04', 'photo-1494790108377-be9c29b29330',
+        'photo-1544005313-94ddf0286df2', 'photo-1529626455594-4ff0802cfb7e',
+        'photo-1524250502761-1ac6f2e30d43', 'photo-1534528741775-53994a69daeb'
+    ],
+    'gay' => [
+        'photo-1500648767791-00dcc994a43e', 'photo-1506794778202-cad84cf45f1d',
+        'photo-1507003211169-0a1dd7228f2d', 'photo-1539571696357-5a69c17a67c6',
+        'photo-1504257432389-52343af06ae3', 'photo-1527980965255-d3b416303d12',
+        'photo-1507591064344-4c6ce51588c0', 'photo-1506277886164-e25aa3f4ef7f'
+    ],
+    'other' => [
+        'photo-1534528741775-53994a69daeb', 'photo-1500648767791-00dcc994a43e',
+        'photo-1494790108377-be9c29b29330', 'photo-1506794778202-cad84cf45f1d',
+        'photo-1529626455594-4ff0802cfb7e', 'photo-1507003211169-0a1dd7228f2d',
+        'photo-1544005313-94ddf0286df2', 'photo-1539571696357-5a69c17a67c6'
+    ]
+];
+
+$profileTags = ['Dinner Date', 'Weekend Vibe', 'Private Chat', 'City Escape', 'Late Night', 'Coffee & Conversation'];
+$profiles = [];
+
+foreach ($profileGroups as $orientation => $names) {
+    foreach ($names as $index => $name) {
+        [$city, $country] = $profileLocations[$index];
+        $imageId = $profileImages[$orientation][$index % count($profileImages[$orientation])];
+        $profiles[] = [
+            'name' => $name,
+            'tag' => $profileTags[$index % count($profileTags)],
+            'orientation' => $orientation,
+            'country' => $country,
+            'city' => $city,
+            'image' => 'https://images.unsplash.com/' . $imageId . '?auto=format&fit=crop&w=900&q=80',
+            'description' => 'Warm, open-minded, and ready to meet someone for a genuine connection.',
+            'message' => 'Hi ' . $name . ', I saw your profile on Desire Connect and I would like to connect.'
+        ];
+    }
+}
 
 function e($value)
 {
@@ -97,7 +99,7 @@ function e($value)
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Desire Connect | Adults Only</title>
-    <meta name="description" content="Desire Connect is an adults-only hookup and companionship website. Browse profiles and connect on WhatsApp.">
+    <meta name="description" content="Desire Connect is an adults-only dating website for genuine, consensual connections.">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -106,7 +108,7 @@ function e($value)
         <section class="age-card" aria-labelledby="age-title">
             <p class="eyebrow">Adults Only</p>
             <h1 id="age-title">Welcome to <span style="color:#ff4d88;">Desire Connect</span></h1>
-            <p>This website contains adult-oriented dating content intended only for people who are 18 years of age or older. By entering, you confirm that you are at least 18 and agree to view adult companionship content responsibly.</p>
+            <p>This website contains adult-oriented dating content intended only for people who are 18 years of age or older. By entering, you confirm that you are at least 18 and agree to use the platform respectfully.</p>
             <form method="post" action="index.php" class="age-actions">
                 <button type="submit" name="confirm_age" value="1" class="btn btn-primary">I Am 18 or Older - Enter</button>
                 <a href="index.php?leave=1" class="btn btn-secondary">I Am Under 18 - Leave</a>
@@ -133,8 +135,8 @@ function e($value)
             <div class="container hero-grid">
                 <div>
                     <p class="eyebrow">Private Adult Connections</p>
-                    <h1>Find Your <span>Perfect Match</span> Tonight</h1>
-                    <p>Desire Connect is a private adults-only hookup and companionship platform. Browse stunning profiles, choose the vibe you want, and connect instantly on WhatsApp for a discreet and exciting conversation.</p>
+                    <h1>Meet Someone <span>You Could Love</span></h1>
+                    <p>Desire Connect is a private adults-only dating platform for genuine, consensual connections. Browse profiles, choose a vibe, and start a respectful conversation.</p>
                     <div class="hero-actions">
                         <a class="btn btn-primary" href="#services">Browse Profiles</a>
                         <a class="btn btn-secondary" href="<?php echo e($whatsappLink); ?>" target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
@@ -165,6 +167,7 @@ function e($value)
                         <button type="button" class="filter-button is-active" data-filter="all" aria-pressed="true">All Profiles</button>
                         <button type="button" class="filter-button" data-filter="lesbian" aria-pressed="false">Lesbian</button>
                         <button type="button" class="filter-button" data-filter="gay" aria-pressed="false">Gay</button>
+                        <button type="button" class="filter-button" data-filter="other" aria-pressed="false">Other</button>
                     </div>
                 </div>
                 <div class="services-grid">
