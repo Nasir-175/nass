@@ -220,6 +220,33 @@ img { display: block; max-width: 100%; }
   font-family: Arial, Helvetica, sans-serif;
 }
 
+.orientation-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.filter-button {
+  padding: 0.75rem 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--muted);
+  cursor: pointer;
+  font: inherit;
+  font-family: Arial, Helvetica, sans-serif;
+  font-weight: 700;
+}
+
+.filter-button:hover,
+.filter-button:focus-visible,
+.filter-button.is-active {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #fff;
+}
+
 .services-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -234,10 +261,48 @@ img { display: block; max-width: 100%; }
   box-shadow: var(--shadow);
 }
 
-.service-card img {
+.service-card[hidden] {
+  display: none;
+}
+
+.profile-image-wrap {
+  position: relative;
+  overflow: hidden;
+}
+
+.profile-image-wrap img {
   width: 100%;
   height: 360px;
   object-fit: cover;
+}
+
+.profile-details {
+  position: absolute;
+  right: 1rem;
+  bottom: 1rem;
+  left: 1rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 14px;
+  background: rgba(20, 8, 15, 0.78);
+  backdrop-filter: blur(10px);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.profile-details span {
+  display: block;
+  margin-bottom: 0.15rem;
+  color: #ff9dc0;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.profile-details strong {
+  display: block;
+  color: #fff;
+  font-size: 0.95rem;
 }
 
 .service-body {
@@ -341,8 +406,8 @@ img { display: block; max-width: 100%; }
   place-items: center;
   padding: 2rem 1rem;
   background:
-    radial-gradient(circle at top, rgba(255, 77, 136, 0.22), transparent 30%),
-    linear-gradient(180deg, #1b0912 0%, #12070d 100%);
+    linear-gradient(rgba(18, 7, 13, 0.45), rgba(18, 7, 13, 0.82)),
+    url("assets/interface.png") center / cover no-repeat;
 }
 
 .age-card {
@@ -391,7 +456,7 @@ img { display: block; max-width: 100%; }
   }
 
   .hero-image { min-height: 480px; }
-  .service-card img { height: 420px; }
+  .profile-image-wrap img { height: 420px; }
 }
 
 @media (max-width: 640px) {

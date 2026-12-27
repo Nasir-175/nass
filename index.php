@@ -27,44 +27,62 @@ $profiles = [
     [
         'name' => 'Amara',
         'tag' => 'Dinner Date',
+        'orientation' => 'lesbian',
+        'country' => 'Nigeria',
+        'city' => 'Lagos',
         'image' => 'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=900&q=80',
-        'description' => 'Elegant, confident, and ready for a charming evening out. Perfect for dinner, drinks, and unforgettable conversation.',
+        'description' => 'Elegant, confident, and ready for a charming evening out.',
         'message' => 'Hi Amara, I saw your profile on Desire Connect and I would like to connect.'
     ],
     [
         'name' => 'Bella',
         'tag' => 'Weekend Vibe',
+        'orientation' => 'lesbian',
+        'country' => 'South Africa',
+        'city' => 'Cape Town',
         'image' => 'https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?auto=format&fit=crop&w=900&q=80',
-        'description' => 'Fun, playful, and full of energy. Choose Bella when you want a relaxed weekend connection with great chemistry.',
+        'description' => 'Fun, playful, and full of energy for a relaxed weekend connection.',
         'message' => 'Hi Bella, I saw your profile on Desire Connect and I would like to connect.'
     ],
     [
         'name' => 'Chloe',
         'tag' => 'Private Chat',
+        'orientation' => 'lesbian',
+        'country' => 'United Kingdom',
+        'city' => 'London',
         'image' => 'https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&w=900&q=80',
-        'description' => 'Sweet, stylish, and easy to talk to. Start a private WhatsApp chat and see where the vibe takes you.',
+        'description' => 'Sweet, stylish, and easy to talk to for a private conversation.',
         'message' => 'Hi Chloe, I saw your profile on Desire Connect and I would like to connect.'
     ],
     [
-        'name' => 'Dani',
+        'name' => 'Mateo',
         'tag' => 'City Escape',
-        'image' => 'https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=900&q=80',
-        'description' => 'Bold and glamorous with a magnetic presence. Ideal for anyone looking for a confident companion and a night to remember.',
-        'message' => 'Hi Dani, I saw your profile on Desire Connect and I would like to connect.'
+        'orientation' => 'gay',
+        'country' => 'Spain',
+        'city' => 'Barcelona',
+        'image' => 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=900&q=80',
+        'description' => 'Confident, stylish, and ready for a memorable city evening.',
+        'message' => 'Hi Mateo, I saw your profile on Desire Connect and I would like to connect.'
     ],
     [
-        'name' => 'Eva',
+        'name' => 'Andre',
         'tag' => 'Late Night',
-        'image' => 'https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=900&q=80',
-        'description' => 'Warm, alluring, and naturally captivating. Reach out for a late-night chat and a smooth, flirty connection.',
-        'message' => 'Hi Eva, I saw your profile on Desire Connect and I would like to connect.'
+        'orientation' => 'gay',
+        'country' => 'Brazil',
+        'city' => 'Rio de Janeiro',
+        'image' => 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=900&q=80',
+        'description' => 'Warm, energetic, and easy to talk to for a relaxed late-night chat.',
+        'message' => 'Hi Andre, I saw your profile on Desire Connect and I would like to connect.'
     ],
     [
-        'name' => 'Fiona',
+        'name' => 'Leo',
         'tag' => 'VIP Companion',
-        'image' => 'https://images.unsplash.com/photo-1464863979621-258859e62245?auto=format&fit=crop&w=900&q=80',
-        'description' => 'Classy, stunning, and unforgettable. Fiona is the perfect pick for a premium companion experience.',
-        'message' => 'Hi Fiona, I saw your profile on Desire Connect and I would like to connect.'
+        'orientation' => 'gay',
+        'country' => 'United States',
+        'city' => 'New York',
+        'image' => 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=900&q=80',
+        'description' => 'Polished, charismatic, and ready for a premium companion experience.',
+        'message' => 'Hi Leo, I saw your profile on Desire Connect and I would like to connect.'
     ]
 ];
 
@@ -126,8 +144,8 @@ function e($value)
                 <div class="hero-image-wrap">
                     <img
                         class="hero-image"
-                        src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1200&q=80"
-                        alt="Beautiful woman in a glamorous outfit posing confidently"
+                        src="assets/interface.png"
+                        alt="Woman relaxing in a stylish black outfit"
                     >
                     <div class="hero-badge">
                         <strong>Instant WhatsApp Connection</strong>
@@ -141,14 +159,25 @@ function e($value)
             <div class="container">
                 <div class="section-head">
                     <p class="eyebrow">Service Selection</p>
-                    <h2>Choose the Girl You Like</h2>
-                    <p>Select from our featured profiles below. Each card includes a direct WhatsApp link so you can connect quickly with the girl of your choice.</p>
+                    <h2>Choose Your Connection</h2>
+                    <p>Filter by orientation, then choose a profile. Country and city details appear directly on each image.</p>
+                    <div class="orientation-filter" role="group" aria-label="Filter profiles by orientation">
+                        <button type="button" class="filter-button is-active" data-filter="all" aria-pressed="true">All Profiles</button>
+                        <button type="button" class="filter-button" data-filter="lesbian" aria-pressed="false">Lesbian</button>
+                        <button type="button" class="filter-button" data-filter="gay" aria-pressed="false">Gay</button>
+                    </div>
                 </div>
                 <div class="services-grid">
                     <?php foreach ($profiles as $profile): ?>
                         <?php $profileLink = 'https://wa.me/' . $whatsappNumber . '?text=' . rawurlencode($profile['message']); ?>
-                        <article class="service-card">
-                            <img src="<?php echo e($profile['image']); ?>" alt="<?php echo e($profile['name']); ?> profile photo">
+                        <article class="service-card" data-orientation="<?php echo e($profile['orientation']); ?>">
+                            <div class="profile-image-wrap">
+                                <img src="<?php echo e($profile['image']); ?>" alt="<?php echo e($profile['name']); ?> profile photo">
+                                <div class="profile-details">
+                                    <span><?php echo e($profile['orientation']); ?></span>
+                                    <strong><?php echo e($profile['city']); ?>, <?php echo e($profile['country']); ?></strong>
+                                </div>
+                            </div>
                             <div class="service-body">
                                 <p class="service-tag"><?php echo e($profile['tag']); ?></p>
                                 <h3><?php echo e($profile['name']); ?></h3>
@@ -198,5 +227,25 @@ function e($value)
         <span>Chat on WhatsApp</span>
     </a>
 <?php endif; ?>
+<script>
+    const filterButtons = document.querySelectorAll('.filter-button');
+    const profileCards = document.querySelectorAll('.service-card');
+
+    filterButtons.forEach((button) => {
+        button.addEventListener('click', () => {
+            const selectedFilter = button.dataset.filter;
+
+            filterButtons.forEach((item) => {
+                const isSelected = item === button;
+                item.classList.toggle('is-active', isSelected);
+                item.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+            });
+
+            profileCards.forEach((card) => {
+                card.hidden = selectedFilter !== 'all' && card.dataset.orientation !== selectedFilter;
+            });
+        });
+    });
+</script>
 </body>
 </html>
