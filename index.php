@@ -69,6 +69,10 @@ $profileGroups = [
     'straight' => [
         'Alex', 'Ari', 'Blair', 'Casey', 'Devon', 'Emery', 'Finley', 'Harper', 'Indigo', 'Jules',
         'Kelsey', 'Logan', 'Morgan', 'Noah', 'Parker', 'Reese', 'Robin', 'Skyler', 'Taylor', 'Val', 'Winter'
+    ],
+    'trans' => [
+        'Ashley', 'Bailey', 'Cameron', 'Dakota', 'Ellis', 'Frankie', 'Georgia', 'Hayden', 'Jamie', 'Kay',
+        'London', 'Milan', 'Nova', 'Phoenix', 'Quinn', 'Riley', 'Sage', 'Tegan', 'Unity', 'Violet', 'Wren'
     ]
 ];
 
@@ -90,6 +94,12 @@ $profileImages = [
         'photo-1494790108377-be9c29b29330', 'photo-1506794778202-cad84cf45f1d',
         'photo-1529626455594-4ff0802cfb7e', 'photo-1507003211169-0a1dd7228f2d',
         'photo-1544005313-94ddf0286df2', 'photo-1539571696357-5a69c17a67c6'
+    ],
+    'trans' => [
+        'photo-1524504388940-b1c1722653e1', 'photo-1494790108377-be9c29b29330',
+        'photo-1539571696357-5a69c17a67c6', 'photo-1506794778202-cad84cf45f1d',
+        'photo-1529626455594-4ff0802cfb7e', 'photo-1507003211169-0a1dd7228f2d',
+        'photo-1544005313-94ddf0286df2', 'photo-1534528741775-53994a69daeb'
     ]
 ];
 
@@ -207,6 +217,7 @@ function e($value)
                         <button type="button" class="filter-button" data-filter="lesbian" aria-pressed="false">Lesbian</button>
                         <button type="button" class="filter-button" data-filter="gay" aria-pressed="false">Gay</button>
                         <button type="button" class="filter-button" data-filter="straight" aria-pressed="false">Straight</button>
+                        <button type="button" class="filter-button" data-filter="trans" aria-pressed="false">Trans</button>
                     </div>
                 </div>
                 <div class="services-grid">
