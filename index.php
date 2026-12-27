@@ -1,8 +1,8 @@
 <?php
 session_start();
 
-$whatsappNumber = '2349034208559';
-$whatsappDisplay = '09034208559';
+$whatsappNumber = '2347084300747';
+$whatsappDisplay = '07084300747';
 $defaultMessage = rawurlencode('Hi, I saw your profile on Desire Connect and I would like to connect.');
 $whatsappLink = 'https://wa.me/' . $whatsappNumber . '?text=' . $defaultMessage;
 
@@ -23,6 +23,40 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['confirm_age'])) {
 $ageVerified = !empty($_SESSION['age_verified']);
 $ageDenied = !empty($_SESSION['age_denied']);
 
+$countries = [
+    'Afghanistan', 'Albania', 'Algeria', 'Andorra', 'Angola', 'Antigua and Barbuda',
+    'Argentina', 'Armenia', 'Australia', 'Austria', 'Azerbaijan', 'Bahamas', 'Bahrain',
+    'Bangladesh', 'Barbados', 'Belarus', 'Belgium', 'Belize', 'Benin', 'Bhutan',
+    'Bolivia', 'Bosnia and Herzegovina', 'Botswana', 'Brazil', 'Brunei', 'Bulgaria',
+    'Burkina Faso', 'Burundi', 'Cabo Verde', 'Cambodia', 'Cameroon', 'Canada',
+    'Central African Republic', 'Chad', 'Chile', 'China', 'Colombia', 'Comoros',
+    'Congo (Republic)', 'Congo (DRC)', 'Costa Rica', 'Cote d’Ivoire', 'Croatia', 'Cuba',
+    'Cyprus', 'Czech Republic', 'Denmark', 'Djibouti', 'Dominica', 'Dominican Republic',
+    'Ecuador', 'Egypt', 'El Salvador', 'Equatorial Guinea', 'Eritrea', 'Estonia',
+    'Eswatini', 'Ethiopia', 'Fiji', 'Finland', 'France', 'Gabon', 'Gambia', 'Georgia',
+    'Germany', 'Ghana', 'Greece', 'Grenada', 'Guatemala', 'Guinea', 'Guinea-Bissau',
+    'Guyana', 'Haiti', 'Honduras', 'Hungary', 'Iceland', 'India', 'Indonesia', 'Iran',
+    'Iraq', 'Ireland', 'Israel', 'Italy', 'Jamaica', 'Japan', 'Jordan', 'Kazakhstan',
+    'Kenya', 'Kiribati', 'Kuwait', 'Kyrgyzstan', 'Laos', 'Latvia', 'Lebanon', 'Lesotho',
+    'Liberia', 'Libya', 'Liechtenstein', 'Lithuania', 'Luxembourg', 'Madagascar',
+    'Malawi', 'Malaysia', 'Maldives', 'Mali', 'Malta', 'Marshall Islands', 'Mauritania',
+    'Mauritius', 'Mexico', 'Micronesia', 'Moldova', 'Monaco', 'Mongolia', 'Montenegro',
+    'Morocco', 'Mozambique', 'Myanmar', 'Namibia', 'Nauru', 'Nepal', 'Netherlands',
+    'New Zealand', 'Nicaragua', 'Niger', 'Nigeria', 'North Korea', 'North Macedonia',
+    'Norway', 'Oman', 'Pakistan', 'Palau', 'Palestine', 'Panama', 'Papua New Guinea',
+    'Paraguay', 'Peru', 'Philippines', 'Poland', 'Portugal', 'Qatar', 'Romania', 'Russia',
+    'Rwanda', 'Saint Kitts and Nevis', 'Saint Lucia',
+    'Saint Vincent and the Grenadines', 'Samoa', 'San Marino', 'Sao Tome and Principe',
+    'Saudi Arabia', 'Senegal', 'Serbia', 'Seychelles', 'Sierra Leone', 'Singapore',
+    'Slovakia', 'Slovenia', 'Solomon Islands', 'Somalia', 'South Africa', 'South Korea',
+    'South Sudan', 'Spain', 'Sri Lanka', 'Sudan', 'Suriname', 'Sweden', 'Switzerland',
+    'Syria', 'Tajikistan', 'Tanzania', 'Thailand', 'Timor-Leste', 'Togo', 'Tonga',
+    'Trinidad and Tobago', 'Tunisia', 'Turkey', 'Turkmenistan', 'Tuvalu', 'Uganda',
+    'Ukraine', 'United Arab Emirates', 'United Kingdom', 'United States', 'Uruguay',
+    'Uzbekistan', 'Vanuatu', 'Vatican City', 'Venezuela', 'Vietnam', 'Yemen', 'Zambia',
+    'Zimbabwe'
+];
+
 $profileGroups = [
     'lesbian' => [
         'Amara', 'Bella', 'Chloe', 'Dani', 'Eva', 'Fiona', 'Grace', 'Hannah', 'Imani', 'Jade',
@@ -32,19 +66,10 @@ $profileGroups = [
         'Mateo', 'Andre', 'Leo', 'Dylan', 'Ethan', 'Felix', 'Gabriel', 'Hugo', 'Isaac', 'Jordan',
         'Kai', 'Liam', 'Marco', 'Nico', 'Omar', 'Pablo', 'Quinn', 'Ryan', 'Sam', 'Theo', 'Victor'
     ],
-    'other' => [
+    'straight' => [
         'Alex', 'Ari', 'Blair', 'Casey', 'Devon', 'Emery', 'Finley', 'Harper', 'Indigo', 'Jules',
         'Kelsey', 'Logan', 'Morgan', 'Noah', 'Parker', 'Reese', 'Robin', 'Skyler', 'Taylor', 'Val', 'Winter'
     ]
-];
-
-$profileLocations = [
-    ['Lagos', 'Nigeria'], ['Cape Town', 'South Africa'], ['London', 'United Kingdom'],
-    ['Barcelona', 'Spain'], ['Rio de Janeiro', 'Brazil'], ['New York', 'United States'],
-    ['Paris', 'France'], ['Toronto', 'Canada'], ['Sydney', 'Australia'], ['Tokyo', 'Japan'],
-    ['Berlin', 'Germany'], ['Nairobi', 'Kenya'], ['Accra', 'Ghana'], ['Dubai', 'United Arab Emirates'],
-    ['Rome', 'Italy'], ['Amsterdam', 'Netherlands'], ['Mumbai', 'India'], ['Seoul', 'South Korea'],
-    ['Lisbon', 'Portugal'], ['Mexico City', 'Mexico'], ['Johannesburg', 'South Africa']
 ];
 
 $profileImages = [
@@ -58,9 +83,9 @@ $profileImages = [
         'photo-1500648767791-00dcc994a43e', 'photo-1506794778202-cad84cf45f1d',
         'photo-1507003211169-0a1dd7228f2d', 'photo-1539571696357-5a69c17a67c6',
         'photo-1504257432389-52343af06ae3', 'photo-1527980965255-d3b416303d12',
-        'photo-1507591064344-4c6ce51588c0', 'photo-1506277886164-e25aa3f4ef7f'
+        'photo-1506277886164-e25aa3f4ef7f', 'photo-1506794778202-cad84cf45f1d'
     ],
-    'other' => [
+    'straight' => [
         'photo-1534528741775-53994a69daeb', 'photo-1500648767791-00dcc994a43e',
         'photo-1494790108377-be9c29b29330', 'photo-1506794778202-cad84cf45f1d',
         'photo-1529626455594-4ff0802cfb7e', 'photo-1507003211169-0a1dd7228f2d',
@@ -71,20 +96,25 @@ $profileImages = [
 $profileTags = ['Dinner Date', 'Weekend Vibe', 'Private Chat', 'City Escape', 'Late Night', 'Coffee & Conversation'];
 $profiles = [];
 
-foreach ($profileGroups as $orientation => $names) {
-    foreach ($names as $index => $name) {
-        [$city, $country] = $profileLocations[$index];
-        $imageId = $profileImages[$orientation][$index % count($profileImages[$orientation])];
-        $profiles[] = [
-            'name' => $name,
-            'tag' => $profileTags[$index % count($profileTags)],
-            'orientation' => $orientation,
-            'country' => $country,
-            'city' => $city,
-            'image' => 'https://images.unsplash.com/' . $imageId . '?auto=format&fit=crop&w=900&q=80',
-            'description' => 'Warm, open-minded, and ready to meet someone for a genuine connection.',
-            'message' => 'Hi ' . $name . ', I saw your profile on Desire Connect and I would like to connect.'
-        ];
+foreach ($countries as $countryIndex => $country) {
+    foreach ($profileGroups as $orientation => $names) {
+        $orientationOffset = array_search($orientation, array_keys($profileGroups)) * 7;
+
+        for ($profileIndex = 0; $profileIndex < 5; $profileIndex++) {
+            $nameIndex = ($countryIndex * 5 + $orientationOffset + $profileIndex) % count($names);
+            $name = $names[$nameIndex];
+            $imageId = $profileImages[$orientation][$nameIndex % count($profileImages[$orientation])];
+            $profiles[] = [
+                'name' => $name,
+                'tag' => $profileTags[($countryIndex + $nameIndex + $profileIndex) % count($profileTags)],
+                'orientation' => $orientation,
+                'country' => $country,
+                'city' => 'Nationwide',
+                'image' => 'https://images.unsplash.com/' . $imageId . '?auto=format&fit=crop&w=900&q=80',
+                'description' => 'Warm, open-minded, and ready to meet someone for a genuine connection.',
+                'message' => 'Hi ' . $name . ', I saw your profile on Desire Connect and I would like to connect.'
+            ];
+        }
     }
 }
 
@@ -161,24 +191,38 @@ function e($value)
             <div class="container">
                 <div class="section-head">
                     <p class="eyebrow">Service Selection</p>
-                    <h2>Choose Your Connection</h2>
-                    <p>Filter by orientation, then choose a profile. Country and city details appear directly on each image.</p>
+                    <h2>Choose Your Country and Connection</h2>
+                    <p>Select a country, then filter by orientation. Country details appear directly on each image.</p>
+                    <div class="country-selector">
+                        <label for="country-select">Select a country</label>
+                        <select id="country-select">
+                            <?php foreach ($countries as $country): ?>
+                                <option value="<?php echo e($country); ?>" <?php echo $country === 'Nigeria' ? 'selected' : ''; ?>><?php echo e($country); ?></option>
+                            <?php endforeach; ?>
+                        </select>
+                    </div>
+                    <p class="country-status" id="country-status" aria-live="polite">Showing available profiles in Nigeria.</p>
                     <div class="orientation-filter" role="group" aria-label="Filter profiles by orientation">
                         <button type="button" class="filter-button is-active" data-filter="all" aria-pressed="true">All Profiles</button>
                         <button type="button" class="filter-button" data-filter="lesbian" aria-pressed="false">Lesbian</button>
                         <button type="button" class="filter-button" data-filter="gay" aria-pressed="false">Gay</button>
-                        <button type="button" class="filter-button" data-filter="other" aria-pressed="false">Other</button>
+                        <button type="button" class="filter-button" data-filter="straight" aria-pressed="false">Straight</button>
                     </div>
                 </div>
                 <div class="services-grid">
                     <?php foreach ($profiles as $profile): ?>
                         <?php $profileLink = 'https://wa.me/' . $whatsappNumber . '?text=' . rawurlencode($profile['message']); ?>
-                        <article class="service-card" data-orientation="<?php echo e($profile['orientation']); ?>">
+                        <article
+                            class="service-card"
+                            data-country="<?php echo e($profile['country']); ?>"
+                            data-orientation="<?php echo e($profile['orientation']); ?>"
+                            <?php echo $profile['country'] !== 'Nigeria' ? 'hidden' : ''; ?>
+                        >
                             <div class="profile-image-wrap">
                                 <img src="<?php echo e($profile['image']); ?>" alt="<?php echo e($profile['name']); ?> profile photo">
                                 <div class="profile-details">
                                     <span><?php echo e($profile['orientation']); ?></span>
-                                    <strong><?php echo e($profile['city']); ?>, <?php echo e($profile['country']); ?></strong>
+                                    <strong><?php echo e($profile['country']); ?> · <?php echo e($profile['city']); ?></strong>
                                 </div>
                             </div>
                             <div class="service-body">
@@ -231,24 +275,44 @@ function e($value)
     </a>
 <?php endif; ?>
 <script>
+    const countrySelect = document.querySelector('#country-select');
+    const countryStatus = document.querySelector('#country-status');
     const filterButtons = document.querySelectorAll('.filter-button');
     const profileCards = document.querySelectorAll('.service-card');
+    let selectedOrientation = 'all';
+
+    function applyProfileFilters() {
+        const selectedCountry = countrySelect.value;
+        let visibleProfiles = 0;
+
+        profileCards.forEach((card) => {
+            const matchesCountry = card.dataset.country === selectedCountry;
+            const matchesOrientation = selectedOrientation === 'all' || card.dataset.orientation === selectedOrientation;
+            card.hidden = !(matchesCountry && matchesOrientation);
+            if (!card.hidden) {
+                visibleProfiles += 1;
+            }
+        });
+
+        countryStatus.textContent = `Showing ${visibleProfiles} available profiles in ${selectedCountry}.`;
+    }
+
+    countrySelect.addEventListener('change', applyProfileFilters);
 
     filterButtons.forEach((button) => {
         button.addEventListener('click', () => {
-            const selectedFilter = button.dataset.filter;
-
+            selectedOrientation = button.dataset.filter;
             filterButtons.forEach((item) => {
                 const isSelected = item === button;
                 item.classList.toggle('is-active', isSelected);
                 item.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
             });
 
-            profileCards.forEach((card) => {
-                card.hidden = selectedFilter !== 'all' && card.dataset.orientation !== selectedFilter;
-            });
+            applyProfileFilters();
         });
     });
+
+    applyProfileFilters();
 </script>
 </body>
 </html>
